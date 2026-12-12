@@ -1,0 +1,81 @@
+================================================================================
+PROYECTO JOYFEGAME - REGISTRO DE TRANSACCIONES Y EVIDENCIAS (TESTNET SEPOLIA)
+================================================================================
+Red: Ethereum Sepolia Testnet (Chain ID: 11155111)
+Compilador: v0.8.34+commit.80d5c536 (Optimization: Disabled, Licencia: MIT)
+
+CONTRATOS DESPLEGADOS Y VERIFICADOS:
+- JoyfeToken:     0xC7210CAdc3abB9d89846e5Ea86Ce9FcD9285FD26
+  Tx Despliegue:  0xf18e35f0e14a4873f16f0a6a58eda016590dc802f227e787ac3ab5c65328f130
+  Etherscan:      https://sepolia.etherscan.io/address/0xC7210CAdc3abB9d89846e5Ea86Ce9FcD9285FD26#code
+
+- JoyfeWhitelist: 0x150b4947108cb59c8Eb97a77cb0988eC202Dc217
+  Tx Despliegue:  0x64b8a30eb3e0747d32984ae1091d58175b953a91aca902279bf31dcf0f9512ed
+  Etherscan:      https://sepolia.etherscan.io/address/0x150b4947108cb59c8Eb97a77cb0988eC202Dc217#code
+
+- JoyfeGame:      0xe8C24EA808aF6370F4F99d55eF6f5a61edB2e65f
+  Tx Despliegue:  0xaffec6a02679849b5408cdb4fccda4d0da96b38f232d55b62c66526d7861f2e6
+  Etherscan:      https://sepolia.etherscan.io/address/0xe8C24EA808aF6370F4F99d55eF6f5a61edB2e65f#code
+
+CUENTAS (EOA):
+- EOA Despliegue (Owner / Jugador1): 0x22F0A466f11BcFb5aFd57E96c438fbEee771b74a
+- EOA Jugador3 ("neo"):              0x0AC7B8E39D57BA593543F06d6a3697CcB97447bf
+--------------------------------------------------------------------------------
+
+F-1 (Rechazo minting no autorizado en JoyfeToken)
+Captura: F-01_mint_no_autorizado.png
+tx: 0xd532bb10fbe4aa103764a97e545adbc648f34ea5d8ce534b2f928a83187f30fd
+--------------------------------------------------------------------------------
+
+F-2 (Whitelist: permitir/banear direcciones y consulta de estado)
+Captura: F-02_whitelist_estado.png
+tx (banearDireccion 0x...dEaD): 0x9bd977d758c5df7687d4baa3f88eddc865255bd2ee3bb6a21b497edcdb75ec27
+call isAllowed(0x...dEaD): false | call isBanned(0x...dEaD): true
+--------------------------------------------------------------------------------
+
+F-3 (Alta y baneo de jugadores desde JoyfeGame)
+Captura: F-03_alta_baneo_juego.png
+tx permitirJugador: 0x2bc71fc1c015da841e8c77eab6b9cac71b1773d465f5370cc27a322ad4562fd7
+tx banearJugador: 0x85b7e39633f8e032e195bcf5abc3a35fb8c0f8c55d69d22350854677b27c7b56
+--------------------------------------------------------------------------------
+
+F-4 (Registro de jugador con alias + rechazo previo sin whitelist)
+Capturas: F-04_registro_jugador.png
+tx rechazo (sin whitelist): 0xa681b0714fde264710ce8d57c52c3130b884fe7c822f23105d3ffd9d793fc09e
+tx permitirJugador (Jugador3): 0x6e22c20254f59d661d271495b65a01bfd3e8b3e14ec924e4b86601931fbc98dc
+tx registrarse ("neo"): 0x6965ce7b6f0083f1cc7c6a304d6cbcd2af8ca5e5a3dbe5d546a1073a2ac633ac
+--------------------------------------------------------------------------------
+
+F-5 (Swap ETH -> JOY: comprarJoy con 0.0001 SepoliaETH)
+Captura: F-05_swap_eth_joy.png
+tx: 0x43824391c908805ffdc97a93966d785170e03420d69960e98619170efbe510f7
+--------------------------------------------------------------------------------
+
+F-6 (Catalogo de items: crear item y activar/desactivar)
+Capturas: F-06_catalogo_crear.png / F-06_catalogo_desactivar.png
+tx crearItem ("Pocion", 0.001 JOY): 0x4c9ab424348a35b7fe42d729153990ca23326813da907ecbc6de7e60be9c9a0e
+tx cambiarEstadoItem (ID 0 -> false): 0x621fa5f3fbf6d28c18155e74ca9e7c23464d7f5400205764f23b4b81a88a2ab9
+--------------------------------------------------------------------------------
+
+F-7 (Comprar item con JOY: approve + comprarItem)
+Capturas: F-07_approve.png / F-07_comprar_item.png
+tx approve (JoyfeToken): 0xec31d3eda4c465a3092f2aee1d176f9d6b8d9372db60a1664dc6dedee7f6bead
+tx comprarItem (ID 2): 0x0c48c738e6ea1c3bafd6a6d1ce840be58708f3f48a4ba56ea57c67dc8db94b2d
+--------------------------------------------------------------------------------
+
+F-8 (Consultas: perfil de jugador e inventario de items)
+Capturas: F-08_consulta_perfil.png / F-08_consulta_inventario.png
+call verPerfil(0x0AC7B8E39D57BA593543F06d6a3697CcB97447bf): tuple("neo", 1797067812, 1, true)
+call verCantidadItem(0x22F0A466f11BcFb5aFd57E96c438fbEee771b74a, 2): 1
+--------------------------------------------------------------------------------
+
+F-9 (Retirada automatica de ETH al owner al alcanzar umbralRetirada de 0.01 ETH)
+Captura: F-09_retirada_automatica.png
+tx (comprarJoy con 0.0099 ETH -> RetiradaAutomatica 0.01 ETH): 0xf851d24a4d25c85bbf61340934cbf6583aac5af89d4ddc31a11115ba9dbe14a3
+--------------------------------------------------------------------------------
+
+F-10 (Funcionalidad libre: regalarItem - transferencia entre jugadores y control de inventario)
+Capturas: F-10_regalar_item.png / F-10_regalar_item_rechazo.png
+tx regalarItem exitoso (Jugador3 -> Jugador1, ID 2): 0xc842f08ee397b193e5f084d9fce23e0345f9e5ae4864e7245f5289dee58a02a2
+tx regalarItem rechazo (Jugador1 -> Jugador3, ID 99 inexistente): 0xb22ac6a295e6855d5019df5bec4c8d25aff548e1f509d2a54bb7fd2dcc6f3d3f
+================================================================================
